@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>不思議のダンジョン 仕組みラボ（Mystery Dungeon Lab）— 遊びながら学ぶローグライクの法則</title>
+  <meta
+    name="description"
+    content="不思議のダンジョン（ローグライクRPG）の仕組みを実際に遊びながら学べる体験型学習Webサイト。同時ターン制・8方向移動・角抜け・部屋と通路の視界・BSPダンジョン自動生成・未識別アイテム・モンスターAI・ダメージ計算式・検定クイズを完全網羅。"
+  />
+  <meta property="og:title" content="不思議のダンジョン 仕組みラボ（Mystery Dungeon Lab）" />
+  <meta
+    property="og:description"
+    content="1ターン＝全員1行動。BSP自動生成、視界FOV、未識別テーブル、モンスターAIをX線透視しながら遊び尽くすローグライク学習ラボ。"
+  />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- ======================================================================
+       HEADER
+       ====================================================================== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="#top" aria-label="不思議のダンジョン 仕組みラボ トップへ">
+        <img class="brand-mark" src="./favicon.svg" alt="" width="34" height="34" />
+        <span class="brand-text">
+          <span class="brand-title">不思議のダンジョン 仕組みラボ</span>
+          <span class="brand-sub">MYSTERY DUNGEON LAB</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" id="main-nav" aria-label="メインナビゲーション">
+        <a href="#dojo">体感ダンジョン</a>
+        <a href="#bsp-lab">自動生成ラボ</a>
+        <a href="#tactics-lab">AI・計算実験室</a>
+        <a href="#encyclopedia">仕組み図鑑</a>
+        <a href="#quiz">仕組み検定</a>
+      </nav>
+
+      <div class="header-right">
+        <a class="header-vc-badge" href="#visitor-counter" title="来客数カウンターを見る">
+          <span class="vc-dot" id="header-vc-dot" aria-hidden="true"></span>
+          <span>来客</span>
+          <span class="header-vc-num" id="header-visitor-count">---</span>
+        </a>
+        <button
+          type="button"
+          class="nav-toggle"
+          id="nav-toggle-btn"
+          aria-expanded="false"
+          aria-controls="main-nav"
+          aria-label="メニューを開く"
+        >
+          ☰
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ====================================================================
+         HERO SECTION
+         ==================================================================== -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="container hero-grid">
+        <div>
+          <p class="hero-kicker">INTERACTIVE ROGUELIKE MECHANICS STUDIO</p>
+          <h1 class="hero-title" id="hero-heading">
+            不思議のダンジョンの仕組みを、<br />遊びながら分解して学ぼう。
+          </h1>
+          <p class="hero-lead">
+            「1歩動くと敵も1歩動く」「入るたびに迷宮が変わる」「名前がわからない草を飲むスリル」——。
+            1000回遊べるRPGを支える精巧なルールとアルゴリズムを、実際にプレイし、X線透視で裏側を覗き見ながら体感できるインタラクティブ学習ラボです。
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" id="hero-start-dojo" href="#dojo">体感ダンジョンで遊ぶ ↓</a>
+            <a class="btn btn-secondary" id="hero-start-bsp" href="#bsp-lab">自動生成アルゴリズムを見る</a>
+          </div>
+          <div class="hero-progress-strip" aria-live="polite">
+            <span>道場クリア：<strong id="hero-cleared-count">0 / 6</strong> ステージ</span>
+            <span>収録メカニズム：<strong>18</strong> 項目</span>
+            <span>仕組み検定：<strong>15</strong> 問</span>
+          </div>
+        </div>
+
+        <aside class="hero-codex-card" aria-label="不思議のダンジョンを支える5大柱">
+          <div class="codex-header">
+            <h2 class="codex-title">迷宮を成立させる 5 つの心臓部</h2>
+            <span class="codex-tag">CORE DESIGN</span>
+          </div>
+          <ol class="codex-pillars">
+            <li>
+              <span class="codex-num">01</span>
+              <div><strong>完全同期ターン制 ＆ 8方向グリッド</strong> — 将棋のような思考時間と「足踏み先制」「角抜け不可」の駆け引き。</div>
+            </li>
+            <li>
+              <span class="codex-num">02</span>
+              <div><strong>BSP区域分割による自動生成</strong> — 乱数シードから毎回ちがう部屋・通路・連結迷宮を一瞬で構築。</div>
+            </li>
+            <li>
+              <span class="codex-num">03</span>
+              <div><strong>部屋全体 / 通路1マス視界（FOV）</strong> — 部屋を開けた瞬間の発見と、暗い通路の緊張感を両立。</div>
+            </li>
+            <li>
+              <span class="codex-num">04</span>
+              <div><strong>未識別テーブル ＆ リソース管理</strong> — 仮名シャッフル・満腹度・HP自然回復・突風タイマーのジレンマ。</div>
+            </li>
+            <li>
+              <span class="codex-num">05</span>
+              <div><strong>モンスターAI ＆ 指数減衰ダメージ</strong> — 部屋追尾・倍速行動・盾+1の価値を保つ数理設計。</div>
+            </li>
+          </ol>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 1: PLAYABLE MECHANICS DOJO (しくみ体感ダンジョン)
+         ==================================================================== -->
+    <section class="section" id="dojo" aria-labelledby="dojo-heading">
+      <div class="container">
+        <header class="section-header">
+          <p class="section-kicker">01 · PLAYABLE MECHANICS DOJO</p>
+          <h2 class="section-title" id="dojo-heading">しくみ体感ダンジョン（6つの実践ステージ＋X線透視）</h2>
+          <p class="section-desc">
+            まずは触ってみよう！キーボード（矢印キー / WASD / QEZC斜め / Spaceで足踏み / Fで素振り）または盤面のタイル直接クリック・右の8方向パッドで操作できます。X線スイッチをONにすると、敵AIの次手や部屋ID・角判定がリアルタイムで透けて見えます。
+          </p>
+        </header>
+
+        <!-- Stage Selector Pills -->
+        <div class="pill-group stage-selector" id="stage-selector" role="group" aria-label="学習ステージ選択"></div>
+
+        <!-- Active Stage Mission Bar -->
+        <div class="dojo-mission-bar">
+          <div class="mission-main">
+            <span class="mission-badge" id="mission-badge">STAGE 01</span>
+            <h3 class="mission-title" id="mission-title">読み込み中...</h3>
+            <p class="mission-goal" id="mission-goal"></p>
+          </div>
+          <div class="mission-controls">
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-reset-stage">このステージをやり直す</button>
+            <button type="button" class="btn btn-primary btn-sm" id="btn-next-stage">次のステージへ →</button>
+          </div>
+        </div>
+
+        <!-- Game Canvas + Controls/Inspector Workspace -->
+        <div class="dojo-workspace">
+          <div class="dungeon-stage-frame">
+            <!-- HUD -->
+            <div class="hud-bar" aria-live="polite">
+              <div class="hud-stat">
+                <span class="hud-label">FLOOR / LV</span>
+                <span class="hud-value" id="hud-floor-lv">B1F · Lv.1</span>
+              </div>
+              <div class="hud-stat">
+                <span class="hud-label">HP（体力）</span>
+                <span class="hud-value" id="hud-hp">38 / 38</span>
+                <div class="hud-bar-track"><div class="hud-bar-fill hp" id="hud-hp-bar" style="width:100%"></div></div>
+              </div>
+              <div class="hud-stat">
+                <span class="hud-label">満腹度</span>
+                <span class="hud-value" id="hud-hunger">100%</span>
+                <div class="hud-bar-track"><div class="hud-bar-fill hunger" id="hud-hunger-bar" style="width:100%"></div></div>
+              </div>
+              <div class="hud-stat">
+                <span class="hud-label">経過ターン</span>
+                <span class="hud-value" id="hud-turn">0 T</span>
+              </div>
+              <div class="hud-stat">
+                <span class="hud-label">突風まで</span>
+                <span class="hud-value" id="hud-wind">∞</span>
+              </div>
+            </div>
+
+            <!-- Canvas Container -->
+            <div class="canvas-wrap">
+              <canvas id="dungeon-canvas" width="640" height="360" aria-label="不思議のダンジョン体験盤面"></canvas>
+              <div class="stage-overlay-banner" id="stage-overlay" hidden>
+                <div class="overlay-box">
+                  <h3 id="overlay-title">ステージクリア！</h3>
+                  <p id="overlay-msg"></p>
+                  <div class="overlay-actions">
+                    <button type="button" class="btn btn-secondary btn-sm" id="overlay-retry-btn">もう一度遊ぶ</button>
+                    <button type="button" class="btn btn-primary btn-sm" id="overlay-next-btn">次のステージへ →</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- X-Ray Inspector Toggles -->
+            <div class="xray-toolbar" role="group" aria-label="X線仕組み透視トグル">
+              <span class="xray-label">X線透視：</span>
+              <button type="button" class="xray-chip" id="xray-ai" data-xray="showAiPaths">敵AI予測矢印</button>
+              <button type="button" class="xray-chip" id="xray-rooms" data-xray="showRooms">部屋ID枠</button>
+              <button type="button" class="xray-chip" id="xray-fov" data-xray="revealAll">視界全開放</button>
+              <button type="button" class="xray-chip" id="xray-traps" data-xray="showTraps">隠し罠透視</button>
+              <button type="button" class="xray-chip" id="xray-corner" data-xray="showCornerHints">角判定ガイド</button>
+            </div>
+
+            <!-- Turn Message Log -->
+            <div class="dungeon-log-box" id="dungeon-log-box" aria-live="polite" aria-label="冒険ログ"></div>
+          </div>
+
+          <!-- Right Sidebar: Controls, Inventory, Lesson & ID Table -->
+          <div class="dojo-sidebar">
+            <!-- 8-Way Pad & Actions -->
+            <div class="side-panel">
+              <h3 class="side-panel-title">
+                <span>操作パネル</span>
+                <span class="side-panel-sub">盤面クリック移動もOK</span>
+              </h3>
+              <div class="controls-grid">
+                <div class="dpad-8" role="group" aria-label="8方向移動パッド">
+                  <button type="button" class="dpad-btn" data-move="-1,-1" title="左上 (Q)">↖</button>
+                  <button type="button" class="dpad-btn" data-move="0,-1" title="上 (W / ↑)">↑</button>
+                  <button type="button" class="dpad-btn" data-move="1,-1" title="右上 (E)">↗</button>
+                  <button type="button" class="dpad-btn" data-move="-1,0" title="左 (A / ←)">←</button>
+                  <button type="button" class="dpad-btn is-wait" id="btn-wait-turn" title="その場で足踏み (Space / Z)">待機</button>
+                  <button type="button" class="dpad-btn" data-move="1,0" title="右 (D / →)">→</button>
+                  <button type="button" class="dpad-btn" data-move="-1,1" title="左下 (Z以外: テンキー1)">↙</button>
+                  <button type="button" class="dpad-btn" data-move="0,1" title="下 (S / ↓)">↓</button>
+                  <button type="button" class="dpad-btn" data-move="1,1" title="右下 (C)">↘</button>
+                </div>
+                <div class="action-stack">
+                  <button type="button" class="btn btn-brass btn-sm" id="btn-swing-attack">正面へ攻撃 / 素振り (F)</button>
+                  <button type="button" class="btn btn-secondary btn-sm" id="btn-wait-side">1ターン待機（先制調整）</button>
+                  <div class="action-hint">
+                    敵の方向へ移動すると自動攻撃。正面素振りは隠れた罠チェックにも使えます。
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Inventory -->
+            <div class="side-panel">
+              <h3 class="side-panel-title">
+                <span>持ち物（クリックで使用）</span>
+                <span class="side-panel-sub" id="inv-count-label">0 / 8</span>
+              </h3>
+              <div class="inventory-list" id="inventory-list"></div>
+            </div>
+
+            <!-- Real-time Lesson & Identification Table -->
+            <div class="side-panel">
+              <h3 class="side-panel-title">
+                <span>このステージの仕組み解説</span>
+                <span class="side-panel-sub">LIVE LESSON</span>
+              </h3>
+              <div class="lesson-box" id="stage-lesson-box"></div>
+
+              <div id="id-table-panel" hidden>
+                <div style="display:flex; align-items:center; justify-content:space-between; margin-top:12px;">
+                  <strong style="font-size:0.82rem;">内部シャッフル識別テーブル</strong>
+                  <button type="button" class="btn btn-secondary btn-sm" id="btn-peek-id" style="padding:4px 9px; font-size:0.74rem;">
+                    裏側を覗き見る
+                  </button>
+                </div>
+                <table class="id-table" aria-label="アイテム識別対応表">
+                  <thead>
+                    <tr>
+                      <th>仮の名前（見かけ）</th>
+                      <th>真の正体</th>
+                      <th>状態</th>
+                    </tr>
+                  </thead>
+                  <tbody id="id-table-body"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 2: BSP PROCEDURAL GENERATION LAB (ダンジョン自動生成ラボ)
+         ==================================================================== -->
+    <section class="section section-alt" id="bsp-lab" aria-labelledby="bsp-heading">
+      <div class="container">
+        <header class="section-header">
+          <p class="section-kicker">02 · PROCEDURAL DUNGEON GENERATOR (BSP)</p>
+          <h2 class="section-title" id="bsp-heading">入るたびに変わる迷宮：区域分割法（BSP）ライブ生成ラボ</h2>
+          <p class="section-desc">
+            不思議のダンジョンはどうやって「部屋が重ならず・必ず階段まで繋がった迷宮」を毎回自動生成しているのか？
+            シード値や分割数をいじりながら、5つの生成工程をコマ送り・アニメーションで覗いてみましょう。
+          </p>
+        </header>
+
+        <div class="bsp-layout">
+          <div class="bsp-canvas-card">
+            <canvas id="bsp-canvas" width="600" height="408" aria-label="BSPダンジョン自動生成ビジュアライザ"></canvas>
+
+            <div class="bsp-step-bar" id="bsp-step-bar" role="group" aria-label="生成ステップ選択">
+              <button type="button" class="bsp-step-pill" data-bsp-step="1">1. 区域分割</button>
+              <button type="button" class="bsp-step-pill" data-bsp-step="2">2. 部屋配置</button>
+              <button type="button" class="bsp-step-pill" data-bsp-step="3">3. 基本通路</button>
+              <button type="button" class="bsp-step-pill" data-bsp-step="4">4. ループ追加</button>
+              <button type="button" class="bsp-step-pill is-active" data-bsp-step="5">5. 配置＆連結検証</button>
+            </div>
+
+            <div class="bsp-step-explain" id="bsp-step-explain" aria-live="polite"></div>
+          </div>
+
+          <div class="panel-card bsp-controls">
+            <div class="control-field">
+              <label for="bsp-seed-input">
+                <span>乱数シード（同じ値なら完全再現）</span>
+              </label>
+              <div class="seed-row">
+                <input type="text" id="bsp-seed-input" value="SHIREN-2026" maxlength="24" />
+                <button type="button" class="btn btn-secondary btn-sm" id="bsp-random-seed">ランダム</button>
+              </div>
+            </div>
+
+            <div class="control-field">
+              <label for="bsp-floor-type">フロア構造タイプ</label>
+              <select id="bsp-floor-type">
+                <option value="normal">通常フロア（再帰BSP区域分割）</option>
+                <option value="split2">2大広間＋回廊フロア</option>
+                <option value="bigroom">大部屋モンスターハウス型</option>
+              </select>
+            </div>
+
+            <div class="control-field">
+              <label for="bsp-depth-range">
+                <span>分割深度（部屋の細かさ）</span>
+                <span id="bsp-depth-val" style="font-family:var(--font-mono);">3</span>
+              </label>
+              <input type="range" id="bsp-depth-range" min="1" max="4" step="1" value="3" />
+            </div>
+
+            <div class="control-field">
+              <label for="bsp-loop-range">
+                <span>ループ通路率（ショートカットの多さ）</span>
+                <span id="bsp-loop-val" style="font-family:var(--font-mono);">35%</span>
+              </label>
+              <input type="range" id="bsp-loop-range" min="0" max="100" step="5" value="35" />
+            </div>
+
+            <div style="display:flex; flex-wrap:wrap; gap:8px;">
+              <button type="button" class="btn btn-secondary btn-sm" id="bsp-animate-btn">▶ ステップ1から自動再生</button>
+              <button type="button" class="btn btn-primary btn-sm" id="bsp-play-this-btn">このマップを体感ダンジョンで遊ぶ ↑</button>
+            </div>
+
+            <div class="bsp-stats-grid" aria-live="polite">
+              <div class="bsp-stat-item">
+                <span class="bsp-stat-label">生成された部屋数</span>
+                <span class="bsp-stat-val" id="bsp-stat-rooms">-</span>
+              </div>
+              <div class="bsp-stat-item">
+                <span class="bsp-stat-label">通路の本数</span>
+                <span class="bsp-stat-val" id="bsp-stat-corridors">-</span>
+              </div>
+              <div class="bsp-stat-item">
+                <span class="bsp-stat-label">階段までの最短歩数</span>
+                <span class="bsp-stat-val" id="bsp-stat-steps">-</span>
+              </div>
+              <div class="bsp-stat-item">
+                <span class="bsp-stat-label">到達可能性（BFS検証）</span>
+                <span class="bsp-stat-val" id="bsp-stat-connected">-</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SPONSOR BANNER 1: HisatorNotebook (PR · 広告)
+         ==================================================================== -->
+    <aside class="sponsor-section" aria-label="スポンサー広告：HisatorNotebook">
+      <div class="container">
+        <div class="sponsor-banner">
+          <div class="sponsor-logo-wrap">
+            <img
+              class="sponsor-logo"
+              src="./assets/hisator-logo.png"
+              width="68"
+              height="68"
+              alt="HisatorNotebook 公式アイコン"
+              decoding="async"
+            />
+            <span class="sponsor-pr-badge">PR · 広告</span>
+          </div>
+
+          <div>
+            <p class="sponsor-eyebrow">ALL-IN-ONE AI WORKSPACE · Windows / Android</p>
+            <h2 class="sponsor-title">ゲーム設計ノート・アルゴリズム図解・ダンジョン攻略メモ・プレイ動画を、1つのワークスペースに。</h2>
+            <p class="sponsor-desc">
+              <strong>HisatorNotebook</strong> は、階層マインドマップ・自由ノート・PDF直接ペン書き込み・Markdown / Office 編集・広告なしの集中動画プレイヤー・3大AI（ChatGPT / Gemini / Claude）連携を1つに統合したオールインワン・ノートアプリ。ローグライクの仕様書づくりやダンジョン攻略チャート整理、プログラミング学習の体系化に最適です。
+            </p>
+            <ul class="sponsor-features">
+              <li>階層マインドマップ ＆ 全体図ミニマップ</li>
+              <li>PDF ペン書込 / Markdown / 4画面分割</li>
+              <li>広告なし集中動画プレイヤー</li>
+              <li>3大AI連携（APIキー不要）</li>
+            </ul>
+          </div>
+
+          <div class="sponsor-cta">
+            <a
+              class="btn btn-sponsor"
+              id="ad-mid-cta"
+              href="https://hisator-notebook.com/"
+              target="_blank"
+              rel="sponsored noopener noreferrer"
+            >
+              HisatorNotebook 公式サイトを見る ↗
+            </a>
+            <span class="sponsor-platform-note">Windows 10/11 · Android 8.0+ · 30言語対応</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ====================================================================
+         SECTION 3: TACTICS & ALGORITHM EXPERIMENT LAB (AI・計算式・ターン順序)
+         ==================================================================== -->
+    <section class="section" id="tactics-lab" aria-labelledby="tactics-heading">
+      <div class="container">
+        <header class="section-header">
+          <p class="section-kicker">03 · AI, COMBAT MATH &amp; TURN PIPELINE LAB</p>
+          <h2 class="section-title" id="tactics-heading">戦術＆アルゴリズム実験室（敵AI・ダメージ計算・1ターン処理順序）</h2>
+          <p class="section-desc">
+            「なぜ盾+3だけで生存率が激変するのか？」「倍速モンスターや混乱状態は内部でどう動いているのか？」——3つの専用シミュレーターで数値を動かしながら検証できます。
+          </p>
+        </header>
+
+        <div class="lab-tabs" role="tablist" aria-label="実験室タブ">
+          <button type="button" class="lab-tab-btn is-active" role="tab" aria-selected="true" data-lab-tab="ai">
+            モンスターAI ＆ 状態異常実験
+          </button>
+          <button type="button" class="lab-tab-btn" role="tab" aria-selected="false" data-lab-tab="damage">
+            ダメージ計算 ＆ 装備強化シミュレーター
+          </button>
+          <button type="button" class="lab-tab-btn" role="tab" aria-selected="false" data-lab-tab="pipeline">
+            1ターンの処理順序（パイプライン解剖）
+          </button>
+        </div>
+
+        <!-- TAB A: AI & Status Sandbox -->
+        <div class="panel-card lab-panel" id="lab-panel-ai" role="tabpanel">
+          <div class="ai-lab-grid">
+            <div>
+              <canvas id="ai-canvas" width="360" height="360" aria-label="モンスターAIシミュレーション盤面"></canvas>
+            </div>
+            <div>
+              <h3 style="margin:0 0 6px; font-family:var(--font-serif); font-size:1.25rem;">9×9 敵AI ＆ 行動速度シミュレーター</h3>
+              <p style="margin:0 0 12px; font-size:0.9rem; color:var(--ink-secondary);">
+                モンスターの状態を切り替えて「1ターン進める」を押すと、通常追尾・倍速（1ターン2行動）・混乱（ランダム8方向）・かなしばり（完全停止）のアルゴリズム差を一目で比較できます。盤面のマスをクリックするとプレイヤー位置も動かせます！
+              </p>
+
+              <div class="pill-group" id="ai-mode-pills" role="group" aria-label="モンスターAI状態選択">
+                <button type="button" class="pill-btn is-active" data-ai-mode="normal">通常追尾（1回行動）</button>
+                <button type="button" class="pill-btn" data-ai-mode="double">倍速モンスター（2回行動）</button>
+                <button type="button" class="pill-btn" data-ai-mode="confused">混乱状態（ランダム8方向）</button>
+                <button type="button" class="pill-btn" data-ai-mode="paralyzed">かなしばり（行動停止）</button>
+              </div>
+
+              <div class="ai-controls-row">
+                <button type="button" class="btn btn-primary btn-sm" id="ai-step-btn">1ターン進める →</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="ai-reset-btn">初期配置に戻す</button>
+              </div>
+
+              <div class="lesson-highlight" id="ai-status-readout" aria-live="polite"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB B: Damage Calculator -->
+        <div class="panel-card lab-panel" id="lab-panel-damage" role="tabpanel" hidden>
+          <div class="damage-grid">
+            <div style="display:grid; gap:14px;">
+              <h3 style="margin:0; font-family:var(--font-serif); font-size:1.22rem;">パラメータを調整して戦況を比較</h3>
+
+              <div class="control-field">
+                <label for="dmg-level"><span>プレイヤー Lv</span><span id="dmg-level-val" style="font-family:var(--font-mono);">8</span></label>
+                <input type="range" id="dmg-level" min="1" max="30" value="8" />
+              </div>
+
+              <div class="control-field">
+                <label for="dmg-str"><span>ちから（基礎攻撃倍率に直結）</span><span id="dmg-str-val" style="font-family:var(--font-mono);">8</span></label>
+                <input type="range" id="dmg-str" min="4" max="20" value="8" />
+              </div>
+
+              <div class="control-field">
+                <label for="dmg-weapon"><span>武器の強さ（ベース＋強化値）</span><span id="dmg-weapon-val" style="font-family:var(--font-mono);">10</span></label>
+                <input type="range" id="dmg-weapon" min="0" max="40" value="10" />
+              </div>
+
+              <div class="control-field">
+                <label for="dmg-shield"><span>盾の強さ（防御力：指数減衰）</span><span id="dmg-shield-val" style="font-family:var(--font-mono);">8</span></label>
+                <input type="range" id="dmg-shield" min="0" max="40" value="8" />
+              </div>
+
+              <div class="control-field">
+                <label for="dmg-enemy-preset">仮想モンスター（中盤〜深層）</label>
+                <select id="dmg-enemy-preset">
+                  <option value="slime">B1F マムル風スライム（HP 16 / 攻撃 8 / 防御 2）</option>
+                  <option value="goblin" selected>B6F 剛腕ゴブリン（HP 48 / 攻撃 24 / 防御 7）</option>
+                  <option value="wolf">B14F 倍速ウルフ（HP 64 / 攻撃 32 / 防御 11）</option>
+                  <option value="dragon">B25F 深層ドラゴン（HP 115 / 攻撃 54 / 防御 16）</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <div class="formula-display" id="dmg-formula-box">
+                与ダメージ = round( (Lv×1.8 + ちから×1.6 + 武器) × 0.93^敵防御 × 乱数[0.875..1.125] )<br />
+                被ダメージ = round( 敵攻撃 × 0.93^盾防御 × 乱数[0.875..1.125] )
+              </div>
+
+              <div class="damage-result-cards" aria-live="polite">
+                <div class="dmg-metric">
+                  <span class="dmg-metric-label">平均与ダメージ</span>
+                  <span class="dmg-metric-val" id="dmg-out-deal">24</span>
+                </div>
+                <div class="dmg-metric">
+                  <span class="dmg-metric-label">平均被ダメージ</span>
+                  <span class="dmg-metric-val is-danger" id="dmg-out-take">13</span>
+                </div>
+                <div class="dmg-metric">
+                  <span class="dmg-metric-label">撃破までの確殺数</span>
+                  <span class="dmg-metric-val" id="dmg-out-hits">2 発</span>
+                </div>
+              </div>
+
+              <div class="bar-chart-list" id="dmg-bar-chart"></div>
+              <p class="lesson-highlight" id="dmg-advice-box" style="margin-top:14px;"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB C: Turn Pipeline -->
+        <div class="panel-card lab-panel" id="lab-panel-pipeline" role="tabpanel" hidden>
+          <div class="pipeline-layout">
+            <div class="pipeline-steps" id="pipeline-steps" role="group" aria-label="ターン処理フェーズ選択"></div>
+            <div class="pipeline-detail-card" id="pipeline-detail" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 4: MECHANICS ENCYCLOPEDIA (ローグライク仕組み図鑑)
+         ==================================================================== -->
+    <section class="section section-alt" id="encyclopedia" aria-labelledby="encyclopedia-heading">
+      <div class="container">
+        <header class="section-header">
+          <p class="section-kicker">04 · ROGUELIKE MECHANICS CODEX</p>
+          <h2 class="section-title" id="encyclopedia-heading">不思議のダンジョン 仕組み・用語大図鑑（全18項目）</h2>
+          <p class="section-desc">
+            基本ルール・自動生成＆AIアルゴリズム・実戦定石・アイテム経済の4分野から18の重要メカニズムを解説。カードをクリックすると擬似コードと実戦のコツが開きます。
+          </p>
+        </header>
+
+        <div class="encyclopedia-toolbar">
+          <div class="pill-group" id="codex-cat-pills" role="group" aria-label="図鑑カテゴリフィルタ">
+            <button type="button" class="pill-btn is-active" data-codex-cat="all">すべて（18）</button>
+            <button type="button" class="pill-btn" data-codex-cat="basic">基本ルール</button>
+            <button type="button" class="pill-btn" data-codex-cat="algo">アルゴリズム</button>
+            <button type="button" class="pill-btn" data-codex-cat="tactics">戦術・定石</button>
+            <button type="button" class="pill-btn" data-codex-cat="item">アイテム・経済</button>
+          </div>
+          <input
+            type="search"
+            class="search-input"
+            id="codex-search"
+            placeholder="キーワード検索（例：角抜け、BSP、満腹度）"
+            aria-label="仕組み図鑑を検索"
+          />
+        </div>
+
+        <div class="codex-grid" id="codex-grid"></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 5: MYSTERY DUNGEON MASTERY QUIZ (仕組み検定)
+         ==================================================================== -->
+    <section class="section" id="quiz" aria-labelledby="quiz-heading">
+      <div class="container">
+        <header class="section-header">
+          <p class="section-kicker">05 · MECHANICS MASTERY QUIZ</p>
+          <h2 class="section-title" id="quiz-heading">不思議のダンジョン 仕組み検定クイズ</h2>
+          <p class="section-desc">
+            体感ダンジョンや実験室で学んだ知識を試そう！モードを選んで10問（または分野別5問）に挑戦し、「不思議のダンジョン博士」の称号を目指してください。
+          </p>
+        </header>
+
+        <div class="quiz-card">
+          <div class="quiz-top-bar">
+            <div class="pill-group" id="quiz-modes" role="group" aria-label="クイズ出題モード">
+              <button type="button" class="pill-btn is-active" data-quiz-mode="all">総合（10問）</button>
+              <button type="button" class="pill-btn" data-quiz-mode="basic">基本ルール・戦術</button>
+              <button type="button" class="pill-btn" data-quiz-mode="algo">生成・AIアルゴリズム</button>
+              <button type="button" class="pill-btn" data-quiz-mode="item">アイテム・システム</button>
+            </div>
+            <div class="quiz-score-badge" id="quiz-score-badge">スコア：0 / 10</div>
+          </div>
+
+          <div class="quiz-progress-track" aria-hidden="true">
+            <div class="quiz-progress-fill" id="quiz-progress-fill" style="width: 0%;"></div>
+          </div>
+
+          <div id="quiz-stage" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SPONSOR BANNER 2: Compact HisatorNotebook Pre-Footer Banner (PR · 広告)
+         ==================================================================== -->
+    <aside class="sponsor-section" style="padding-top: 6px; padding-bottom: 44px;" aria-label="スポンサー広告：HisatorNotebook">
+      <div class="container">
+        <div class="sponsor-banner-compact">
+          <div class="sponsor-compact-left">
+            <img
+              class="sponsor-compact-logo"
+              src="./assets/hisator-logo.png"
+              width="52"
+              height="52"
+              alt="HisatorNotebook アイコン"
+              loading="lazy"
+            />
+            <div>
+              <h2 class="sponsor-compact-title">
+                <span class="sponsor-compact-badge">PR · 広告</span>
+                HisatorNotebook — マップもノートも動画も 1 つに
+              </h2>
+              <p class="sponsor-compact-desc">
+                階層マインドマップ・自由ノート・PDFペン書込・動画プレイヤー・3大AI連携を統合。ゲーム開発メモや攻略チャート整理にも。（Windows / Android）
+              </p>
+            </div>
+          </div>
+          <a
+            class="btn btn-sponsor btn-sm"
+            id="ad-footer-cta"
+            href="https://hisator-notebook.com/"
+            target="_blank"
+            rel="sponsored noopener noreferrer"
+          >
+            hisator-notebook.com へ ↗
+          </a>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- ======================================================================
+       FOOTER & FULL VISITOR COUNTER PANEL
+       ====================================================================== -->
+  <footer class="site-footer" id="visitor-counter">
+    <div class="container">
+      <section class="visitor-counter-panel" aria-label="来客数カウンター">
+        <div class="vc-heading-wrap">
+          <h2>来客数カウンター（Mystery Dungeon Lab 訪問ログ）</h2>
+          <div class="vc-status-line">
+            <span class="vc-dot" id="vc-status-dot" aria-hidden="true"></span>
+            <span id="vc-status-note">集計データを読み込み中...</span>
+          </div>
+        </div>
+
+        <div class="vc-metrics">
+          <div class="vc-metric-box">
+            <span class="vc-metric-label">累計来客数</span>
+            <span class="vc-metric-val" id="footer-visitor-count">---</span>
+          </div>
+          <div class="vc-metric-box">
+            <span class="vc-metric-label">本日の来客数 (JST)</span>
+            <span class="vc-metric-val" id="today-visitor-count">---</span>
+          </div>
+          <div class="vc-metric-box">
+            <span class="vc-metric-label">あなたの訪問回数</span>
+            <span class="vc-metric-val" id="personal-visit-count">1</span>
+          </div>
+        </div>
+      </section>
+
+      <div class="footer-bottom">
+        <div>
+          <strong>不思議のダンジョン 仕組みラボ（Mystery Dungeon Lab）</strong> — ローグライクRPGのルールとアルゴリズムを遊びながら学ぶWebサイト<br />
+          <span>※ 本サイトはローグライクゲームの一般的なアルゴリズム・ゲームデザインを解説する教育用オリジナル教材です。</span>
+        </div>
+        <div class="footer-links">
+          <a href="#dojo">体感ダンジョン</a>
+          <a href="#bsp-lab">自動生成ラボ</a>
+          <a href="#tactics-lab">実験室</a>
+          <a href="#encyclopedia">仕組み図鑑</a>
+          <a href="https://hisator-notebook.com/" target="_blank" rel="sponsored noopener noreferrer">HisatorNotebook (PR)</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================================================================
+       ENCYCLOPEDIA DETAIL MODAL
+       ====================================================================== -->
+  <div class="modal-backdrop" id="codex-modal" role="dialog" aria-modal="true" aria-labelledby="modal-codex-title" hidden>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <span class="codex-cat" id="modal-codex-cat"></span>
+          <h2 id="modal-codex-title" style="margin:6px 0 0; font-family:var(--font-serif); font-size:1.38rem;"></h2>
+        </div>
+        <button type="button" class="modal-close" id="modal-close-btn" aria-label="詳細を閉じる">×</button>
+      </div>
+      <div class="modal-body" id="modal-codex-body"></div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="./dungeon-engine.js"></script>
+  <script src="./data-encyclopedia.js"></script>
+  <script src="./counter.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

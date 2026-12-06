@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#1d2b28"/>
+  <rect x="7" y="7" width="50" height="50" rx="10" fill="none" stroke="#c88d3b" stroke-width="2.5"/>
+  <!-- Dungeon Stairs -->
+  <g fill="#e8d8b7">
+    <rect x="16" y="16" width="32" height="6" rx="1.5"/>
+    <rect x="20" y="25" width="28" height="6" rx="1.5" fill="#d4bf96"/>
+    <rect x="24" y="34" width="24" height="6" rx="1.5" fill="#bca476"/>
+    <rect x="28" y="43" width="20" height="6" rx="1.5" fill="#9a8257"/>
+  </g>
+  <!-- Torch ember accent -->
+  <circle cx="20" cy="44" r="5" fill="#e07a2f"/>
+  <circle cx="20" cy="43" r="2.4" fill="#ffd97d"/>
+</svg>
