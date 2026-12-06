@@ -2,7 +2,7 @@
 
 不思議のダンジョン（ローグライクRPG）のルール・戦術・アルゴリズムを、実際に遊びながら分解して学べる体験型学習Webサイトです。
 
-- **公開URL（GitHub Pages）**: https://pg-darksan.github.io/mystery-dungeon-lab/
+- **公開URL（GitHub Pages）**: https://mystery-dungeon-lab.hisator-notebook.com/
 - **スポンサー**: [HisatorNotebook（hisator-notebook.com）](https://hisator-notebook.com/)
 
 ## 主な収録コンテンツ
