@@ -163,7 +163,7 @@
       // Inventory
       invCountLabel.textContent = `${p.inventory.length} / 8`;
       if (p.inventory.length === 0) {
-        invList.innerHTML = `<p class="inv-empty">持ち物は空です。床のアイテムを踏むと自動で拾えます。</p>`;
+        invList.innerHTML = `<p class="inv-empty">持ち物は空。床のアイテムを踏むと自動で拾う</p>`;
       } else {
         invList.innerHTML = p.inventory
           .map((item) => {
@@ -172,7 +172,7 @@
             const displayName = game.getItemDisplayName(item);
             const tagText = isUnknown ? "未識別" : "使う";
             return `<button type="button" class="inv-item-btn" data-use-uid="${item.uid}" title="${
-              isUnknown ? "使うまで正体はわかりません（漢識別）" : escapeHtml(item.desc)
+              isUnknown ? "使うまで正体は不明（漢識別）" : escapeHtml(item.desc)
             }">
               <span>${escapeHtml(displayName)}</span>
               <span class="inv-item-tag ${isUnknown ? "is-unknown" : ""}">${tagText}</span>
@@ -365,11 +365,11 @@
     const statConnected = document.getElementById("bsp-stat-connected");
 
     const STEP_NOTES = {
-      1: "【Step 1：区域分割（BSP）】フロア全体を縦または横に再帰的に二分割します。点線で囲まれた長方形がそれぞれの独立区画です。",
-      2: "【Step 2：部屋配置】各区画の内側に、壁の余白（マージン）を保ちつつランダムな大きさの長方形の部屋（R1〜）をくり抜きます。区画が重ならないため部屋も絶対に衝突しません。",
-      3: "【Step 3：基本通路接続】BSPツリー上で兄弟関係にある区画の部屋同士を、L字・クランク型の通路（茶色）で結びます。この時点で全室が1つの木構造で連結します！",
-      4: "【Step 4：ループ通路の追加】木構造だけだと行き止まりが多くなるため、近接する部屋同士を確率で追加接続（水色）し、逃げ道や回遊ルートを作ります。",
-      5: "【Step 5：エンティティ配置＆BFS到達検証】スタート・階段・敵（赤）・アイテム（水色）・罠を配置し、幅優先探索（BFS）で階段までの最短ルート（緑線）と100%到達可能であることを検証します。"
+      1: "【Step 1：区域分割（BSP）】フロア全体を縦または横に再帰的に二分割する。点線の長方形がそれぞれ独立した区画",
+      2: "【Step 2：部屋配置】各区画の内側に、壁の余白（マージン）を保ってランダムな大きさの長方形の部屋（R1〜）をくり抜く。区画が重ならないため部屋も衝突しない",
+      3: "【Step 3：基本通路接続】BSPツリー上で兄弟関係にある区画の部屋同士を、L字・クランク型の通路（茶色）で結ぶ。この時点で全室が1つの木構造で連結する",
+      4: "【Step 4：ループ通路の追加】木構造だけだと行き止まりが多くなるため、近接する部屋同士を確率で追加接続（水色）し、逃げ道や回遊ルートを作る",
+      5: "【Step 5：エンティティ配置＆BFS到達検証】スタート・階段・敵（赤）・アイテム（水色）・罠を配置し、幅優先探索（BFS）で階段までの最短ルート（緑線）と、100%到達できるかを検証する"
     };
 
     let currentBsp = null;
@@ -512,7 +512,7 @@
         sleepTurns: 0
       };
       aiHistory = [{ x: aiEnemy.x, y: aiEnemy.y }];
-      renderAiSim("初期配置です。「1ターン進める」を押すか、盤面をクリックしてプレイヤー位置を動かしてみよう！");
+      renderAiSim("初期配置。「1ターン進める」を押すか、盤面をクリックしてプレイヤー位置を動かす");
     }
 
     function stepAiSim() {
@@ -540,10 +540,10 @@
               aiHistory.push({ x: nx, y: ny });
               notes.push(`混乱してランダム移動 (${nx},${ny})`);
             } else {
-              notes.push("混乱して壁や空へ空振り！");
+              notes.push("混乱して壁や空へ空振り");
             }
           } else if (dist <= 1) {
-            notes.push("プレイヤーに隣接 → 通常攻撃を実行！");
+            notes.push("プレイヤーに隣接 → 通常攻撃");
           } else {
             // Greedy shortest step avoiding walls & wall corners
             const dirs = [
@@ -623,7 +623,7 @@
 
       const cheb = Math.max(Math.abs(aiEnemy.x - aiPlayer.x), Math.abs(aiEnemy.y - aiPlayer.y));
       aiReadout.innerHTML = `<strong>${escapeHtml(note)}</strong><br />現在のチェビシェフ距離：<code>${cheb} マス</code>（${
-        cheb <= 1 ? "接敵圏内！" : cheb === 2 ? "通常敵なら足踏みで先制／倍速敵なら即攻撃される危険距離！" : "接近中"
+        cheb <= 1 ? "接敵圏内" : cheb === 2 ? "通常敵なら足踏みで先制／倍速敵なら即攻撃される危険距離" : "接近中"
       }）`;
     }
 
@@ -644,7 +644,7 @@
       const ty = Math.floor(((ev.clientY - rect.top) * (aiCanvas.height / rect.height)) / 40);
       if (tx >= 0 && tx < N && ty >= 0 && ty < N && !WALLS.has(`${tx},${ty}`) && !(tx === aiEnemy.x && ty === aiEnemy.y)) {
         aiPlayer = { x: tx, y: ty };
-        renderAiSim(`プレイヤーを (${tx}, ${ty}) へ移動しました。`);
+        renderAiSim(`プレイヤーを (${tx}, ${ty}) へ移動`);
       }
     });
 
@@ -713,7 +713,7 @@
       const totalTakenInFight = Math.max(0, (hitsToKill - 1) * takeAvg);
       document.getElementById("dmg-advice-box").innerHTML =
         `<strong>分析：</strong>${en.name}（HP ${en.hp}）に先制した場合、撃破までに受ける想定総ダメージは <strong>約 ${totalTakenInFight}</strong>。` +
-        `盾を+5強化すると被ダメージが <strong>${takeAvg} → ${takePlus5}</strong>（約${Math.round((1 - takePlus5 / takeAvg) * 100)}%軽減）に減り、長期戦の安定度が劇的に上がります！`;
+        `盾を+5強化すると被ダメージが <strong>${takeAvg} → ${takePlus5}</strong>（約${Math.round((1 - takePlus5 / takeAvg) * 100)}%軽減）になり、長期戦が安定する`;
     }
 
     [lvIn, strIn, wpIn, shIn, enSel].forEach((el) => el.addEventListener("input", updateDamageSim));
@@ -811,7 +811,7 @@
       });
 
       if (filtered.length === 0) {
-        grid.innerHTML = `<p style="grid-column:1/-1; color:var(--ink-muted);">該当する仕組みが見つかりませんでした。</p>`;
+        grid.innerHTML = `<p style="grid-column:1/-1; color:var(--ink-muted);">該当する仕組みなし</p>`;
         return;
       }
 
@@ -906,12 +906,12 @@
         stage.innerHTML = `
           <div class="quiz-result-box">
             <span class="quiz-rank-label">認定称号：${rank}</span>
-            <h3 style="margin:6px 0 8px; font-family:var(--font-serif); font-size:1.6rem;">${score} / ${total} 問正解！</h3>
+            <h3 style="margin:6px 0 8px; font-family:var(--font-serif); font-size:1.6rem;">${score} / ${total} 問正解</h3>
             <p style="margin:0 0 18px; color:var(--ink-secondary);">
               ${
                 rate >= 0.8
-                  ? "お見事！ローグライクの設計思想とアルゴリズムを深く理解しています。"
-                  : "体感ダンジョンや仕組み図鑑でもう一度試すと、すべてのルールが鮮やかに繋がります！"
+                  ? "高得点。ローグライクの設計思想とアルゴリズムを理解している"
+                  : "体感ダンジョンや仕組み図鑑で復習すると、ルール同士の繋がりが分かる"
               }
             </p>
             <button type="button" class="btn btn-primary" id="quiz-retry-btn">もう一度挑戦する</button>

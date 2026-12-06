@@ -546,12 +546,12 @@
     { effectId: "heal", realName: "薬草", desc: "HPを22回復（満タン時は最大HP+2）", kind: "herb" },
     { effectId: "power_heal", realName: "弟切草", desc: "HPを45回復（満タン時は最大HP+4）", kind: "herb" },
     { effectId: "poison", realName: "毒草", desc: "HPに6ダメージ＆ちから-1の罠アイテム", kind: "herb" },
-    { effectId: "warp", realName: "高とび草", desc: "フロア内のランダムな部屋へワープ！", kind: "herb" },
-    { effectId: "light", realName: "あかりの巻物", desc: "フロア全体の地形・敵・罠を完全可視化！", kind: "scroll" },
-    { effectId: "confuse_scroll", realName: "バクスイの巻物", desc: "同室の敵を3ターン行動不能にする！", kind: "scroll" },
-    { effectId: "food", realName: "大きなおにぎり", desc: "満腹度を+50%回復する冒険の命綱", kind: "food" },
-    { effectId: "paralyze_staff", realName: "かなしばりの杖", desc: "正面の敵を殴るまで完全停止！", kind: "staff" },
-    { effectId: "knock_staff", realName: "ふきとばしの杖", desc: "正面の敵を5マス吹き飛ばし10ダメージ！", kind: "staff" },
+    { effectId: "warp", realName: "高とび草", desc: "フロア内のランダムな部屋へワープ", kind: "herb" },
+    { effectId: "light", realName: "あかりの巻物", desc: "フロア全体の地形・敵・罠を可視化", kind: "scroll" },
+    { effectId: "confuse_scroll", realName: "バクスイの巻物", desc: "同室の敵を3ターン行動不能にする", kind: "scroll" },
+    { effectId: "food", realName: "大きなおにぎり", desc: "満腹度を50%回復", kind: "food" },
+    { effectId: "paralyze_staff", realName: "かなしばりの杖", desc: "正面の敵を殴るまで完全停止", kind: "staff" },
+    { effectId: "knock_staff", realName: "ふきとばしの杖", desc: "正面の敵を5マス吹き飛ばし10ダメージ", kind: "staff" },
     { effectId: "arrow", realName: "鉄の矢", desc: "正面一直線に飛び14ダメージを与える", kind: "arrow" }
   ];
 
@@ -677,13 +677,13 @@
       shortLabel: "1. ターン制と足踏み",
       badge: "STAGE 01 · TURN-BASED & WAIT",
       title: "1ターン＝全員1行動と「先制の足踏み」",
-      goal: "スライムとの距離を足踏み（Space/Z）で調整し、先制攻撃で撃破して階段（右下）へ到達しよう！",
+      goal: "スライムとの距離を足踏み（Space/Z）で調整し、先制攻撃で倒して階段（右下）へ進む",
       lesson: [
-        "不思議のダンジョンでは「自分が1回行動するまで、敵も絶対に動かない」同時ターン制です。",
-        "敵との距離が<strong>偶数マス（2マス）</strong>のときに前進すると、敵に1マス先へ詰められて<strong>敵から先制攻撃</strong>を受けてしまいます。",
-        "距離2マスの瞬間に<strong>「足踏み（中央ボタン / Space / Z）」</strong>で1ターン待てば、敵が隣へ歩いてきて<strong>こちらから先制攻撃</strong>できます！"
+        "不思議のダンジョンは「自分が1回行動するまで、敵も動かない」同時ターン制",
+        "敵との距離が<strong>偶数マス（2マス）</strong>のときに前進すると、敵に1マス詰められて<strong>敵から先制攻撃</strong>を受ける",
+        "距離2マスのときに<strong>「足踏み（中央ボタン / Space / Z）」</strong>で1ターン待てば、敵が隣へ歩いてきて<strong>こちらから先制攻撃</strong>できる"
       ],
-      tip: "X線スイッチの「敵AI予測」をONにすると、敵が次のターンに移動するマスが赤い矢印で見えます。",
+      tip: "X線スイッチの「敵AI予測」をONにすると、敵が次のターンに移動するマスが赤い矢印で見える",
       defaultXray: { showAiPaths: true, showRooms: false, revealAll: true, showTraps: true, showCornerHints: false },
       useFov: false,
       unidentifiedMode: false,
@@ -701,13 +701,13 @@
       shortLabel: "2. 角抜け・通路戦術",
       badge: "STAGE 02 · DIAGONAL & CORRIDOR TACTICS",
       title: "壁の角と「通路で1対1」を作る定石",
-      goal: "部屋に2体のゴブリンがいる！正面突破は危険。左の通路へ下がって1体ずつ倒し、階段を目指そう。",
+      goal: "部屋にゴブリンが2体。正面突破は危険なので、左の通路へ下がって1体ずつ倒し、階段へ進む",
       lesson: [
-        "8方向移動ができますが、<strong>「壁の角を斜めにすり抜ける移動・攻撃」は不可</strong>というのが標準ルールです（角の縦横どちらかに壁があると斜め移動できない）。",
-        "広い部屋で2体に囲まれると毎ターン2回ダメージを受けますが、<strong>幅1マスの通路に誘い込めば必ず1対1</strong>になります！",
-        "「角判定ガイド」をONにすると、今いる位置から斜め移動できるマス（緑）と壁角で遮られるマス（赤×）が一目でわかります。"
+        "8方向に移動できるが、<strong>「壁の角を斜めにすり抜ける移動・攻撃」は不可</strong>が標準ルール（角の縦横どちらかに壁があると斜め移動できない）",
+        "広い部屋で2体に囲まれると毎ターン2回ダメージを受けるが、<strong>幅1マスの通路に誘い込めば必ず1対1</strong>になる",
+        "「角判定ガイド」をONにすると、今いる位置から斜め移動できるマス（緑）と壁角で遮られるマス（赤×）が表示される"
       ],
-      tip: "左側の狭い通路（＋）へ後退すると、敵が1列に並んで安全に撃破できます。鉄の矢も拾って試そう！",
+      tip: "左側の狭い通路（＋）へ後退すると、敵が1列に並んで安全に倒せる。鉄の矢も拾って使える",
       defaultXray: { showAiPaths: true, showRooms: true, revealAll: true, showTraps: false, showCornerHints: true },
       useFov: false,
       unidentifiedMode: false,
@@ -727,13 +727,13 @@
       shortLabel: "3. 部屋と通路の視界",
       badge: "STAGE 03 · ROOM/CORRIDOR FOV & AI",
       title: "部屋は全体視界・通路は周囲1マスの法則",
-      goal: "暗い通路を進んで部屋を探索し、敵の索敵AIの動きを観察しながら右奥の階段へ到達しよう！",
+      goal: "暗い通路を進んで部屋を探索し、敵の索敵AIの動きを見ながら右奥の階段へ進む",
       lesson: [
-        "不思議のダンジョンの視界（FOV）は通常のレイキャストとは異なり、<strong>「部屋に入るとその部屋全体＋壁1マスが一気に明るくなる」</strong>、<strong>「通路では自分の周囲3×3（1マス先）しか見えない」</strong>という独自ルールです。",
-        "敵AIも部屋にいる間はプレイヤー座標を直線追尾しますが、見失うと最後に見た出口へ向かいます。",
-        "「視界全開放」を切り替えながら、暗闇と実際の内部状態を見比べてみましょう！"
+        "不思議のダンジョンの視界（FOV）は通常のレイキャストと異なり、<strong>「部屋に入るとその部屋全体＋壁1マスが一気に明るくなる」</strong>、<strong>「通路では自分の周囲3×3（1マス先）しか見えない」</strong>という独自ルール",
+        "敵AIは部屋にいる間はプレイヤー座標を直線追尾し、見失うと最後に見た出口へ向かう",
+        "「視界全開放」を切り替えると、暗闇と実際の内部状態を見比べられる"
       ],
-      tip: "床に落ちている「あかりの巻物」を読むと、フロア全体の地形と敵の位置が完全に透視できます。",
+      tip: "床に落ちている「あかりの巻物」を読むと、フロア全体の地形と敵の位置が見える",
       defaultXray: { showAiPaths: true, showRooms: true, revealAll: false, showTraps: false, showCornerHints: false },
       useFov: true,
       unidentifiedMode: false,
@@ -755,13 +755,13 @@
       shortLabel: "4. 未識別アイテム",
       badge: "STAGE 04 · ITEM IDENTIFICATION",
       title: "シャッフル対応表と「漢識別」の仕組み",
-      goal: "名前が隠された草や巻物を拾って2種類以上「識別」し、階段（右下）へ進もう！",
+      goal: "名前が隠された草や巻物を拾って2種類以上「識別」し、階段（右下）へ進む",
       lesson: [
-        "冒険開始時に内部で<strong>「仮の名前（赤い草・青い草…）」と「真の効果（薬草・毒草・高とび草…）」の1対1対応表</strong>がランダム生成されます。",
-        "正体不明のアイテムを思い切って使うこと（通称：<strong>漢識別</strong>）でテーブルの <code>identified = true</code> が立ち、以降同じ色のアイテムはすべて正体が判明します！",
-        "右側の「内部識別テーブル」で、使った瞬間にマッピングが確定する様子を観察してみてください。"
+        "冒険開始時に内部で<strong>「仮の名前（赤い草・青い草…）」と「真の効果（薬草・毒草・高とび草…）」の1対1対応表</strong>がランダム生成される",
+        "正体不明のアイテムを使う（通称：<strong>漢識別</strong>）とテーブルの <code>identified = true</code> が立ち、以降同じ色のアイテムはすべて正体が判明する",
+        "右側の「内部識別テーブル」に、使った瞬間にマッピングが確定する様子が出る"
       ],
-      tip: "毒草を飲んでしまっても、薬草があれば回復できます。「中身を覗き見る」トグルで裏側のシャッフル表も確認可能！",
+      tip: "毒草を飲んでも、薬草があれば回復できる。「裏側を覗き見る」トグルでシャッフル表も確認できる",
       defaultXray: { showAiPaths: false, showRooms: false, revealAll: true, showTraps: false, showCornerHints: false },
       useFov: false,
       unidentifiedMode: true,
@@ -781,13 +781,13 @@
       shortLabel: "5. 空腹度と突風制限",
       badge: "STAGE 05 · HUNGER, REGEN & WIND",
       title: "満腹度・HP自然回復・突風（ターン制限）の緊張感",
-      goal: "満腹度35%＆残り55ターン（突風）の極限状態！おにぎりを回収して飢えを防ぎ、階段へ到達せよ！",
+      goal: "満腹度35%・突風まで残り55ターン。おにぎりを回収して飢えを防ぎ、階段へ進む",
       lesson: [
-        "満腹度が1%以上ある間は、歩く・足踏みするたびに<strong>HPが自然回復</strong>します。しかし数ターンごとに満腹度が1%ずつ減少します。",
-        "満腹度が0%になると自然回復が止まり、<strong>毎ターンHPが1ずつ減少する餓死状態</strong>に！",
-        "さらに同一フロアに長居しすぎると<strong>「突風」</strong>が吹いて強制送還されるため、「稼ぎ」と「進行」の絶妙なジレンマが生まれます。"
+        "満腹度が1%以上ある間は、歩く・足踏みするたびに<strong>HPが自然回復</strong>する。ただし数ターンごとに満腹度が1%ずつ減る",
+        "満腹度が0%になると自然回復が止まり、<strong>毎ターンHPが1ずつ減る餓死状態</strong>になる",
+        "同一フロアに長居しすぎると<strong>「突風」</strong>が吹いて強制送還されるため、「稼ぎ」と「進行」のジレンマが生まれる"
       ],
-      tip: "おにぎりは満腹度が減ってから食べると無駄がありません（最大100%）。途中にある罠（地雷）にも注意！",
+      tip: "おにぎりは満腹度が減ってから食べると無駄がない（最大100%）。途中の罠（地雷）に注意",
       defaultXray: { showAiPaths: true, showRooms: false, revealAll: true, showTraps: true, showCornerHints: false },
       useFov: false,
       unidentifiedMode: false,
@@ -811,12 +811,12 @@
       shortLabel: "6. 本格5階層ダンジョン",
       badge: "STAGE 06 · 5-FLOOR MYSTERY DUNGEON",
       title: "総合実践：自動生成5階層のミニ不思議のダンジョン",
-      goal: "B1F〜B5Fの自動生成迷宮を踏破し、B5Fの階段を降りて完全制覇しよう！（アイテム・罠・倍速敵・視界・空腹すべてON）",
+      goal: "B1F〜B5Fの自動生成迷宮を踏破し、B5Fの階段を降りればクリア（アイテム・罠・倍速敵・視界・空腹すべてON）",
       lesson: [
-        "これまで学んだ<strong>BSP自動生成・ターン制・角抜け・部屋/通路視界・索敵AI・未識別アイテム・空腹度・罠・杖と矢</strong>がすべて連動して動いています。",
-        "X線透視パネルをON/OFFしながら遊ぶと、「なぜ今この敵がこっちへ来たのか」「どこに罠が隠れているのか」をリアルタイムで学べます！"
+        "これまでの<strong>BSP自動生成・ターン制・角抜け・部屋/通路視界・索敵AI・未識別アイテム・空腹度・罠・杖と矢</strong>がすべて連動する",
+        "X線透視パネルをON/OFFしながら遊ぶと、「なぜこの敵がこっちへ来たのか」「どこに罠が隠れているのか」が分かる"
       ],
-      tip: "B4F〜B5Fには1ターンに2回行動する「倍速ウルフ」や「深層の番人」が登場。通路戦術や杖・矢を活用しよう！",
+      tip: "B4F〜B5Fには1ターンに2回行動する「倍速ウルフ」や「深層の番人」が登場。通路戦術や杖・矢が有効",
       defaultXray: { showAiPaths: false, showRooms: false, revealAll: false, showTraps: false, showCornerHints: false },
       useFov: true,
       unidentifiedMode: true,
@@ -857,12 +857,12 @@
             id: "custom",
             badge: `CUSTOM BSP · SEED ${customBsp.seed}`,
             title: `BSPラボ生成マップに挑戦（Seed: ${customBsp.seed}）`,
-            goal: "先ほど自動生成した迷宮を実際に歩いて、階段（右奥）へ到達しよう！",
+            goal: "自動生成した迷宮を歩いて、階段（右奥）へ進む",
             lesson: [
-              "セクション2のBSPアルゴリズムで生成されたマップデータを、そのままゲームエンジンに流し込んでいます。",
-              "部屋・通路・視界・敵AI・罠がシームレスに連動する様子を体感してください！"
+              "セクション2のBSPアルゴリズムで生成したマップデータを、そのままゲームエンジンで動かす",
+              "部屋・通路・視界・敵AI・罠が連動する様子を確かめられる"
             ],
-            tip: "X線スイッチで「部屋ID」や「敵AI予測」を重ねると、生成された構造とAIの相性がよく見えます。",
+            tip: "X線スイッチで「部屋ID」や「敵AI予測」を重ねると、生成された構造とAIの関係が見える",
             defaultXray: { showAiPaths: true, showRooms: true, revealAll: false, showTraps: false, showCornerHints: false },
             useFov: true,
             unidentifiedMode: false,
@@ -937,7 +937,7 @@
       }
 
       this.setupFloor(customBsp);
-      this.addLog(`【${stageDef.title}】開始！ 方向キー・WASD・タイルクリックで移動できます。`, "system");
+      this.addLog(`【${stageDef.title}】開始！ 方向キー・WASD・タイルクリックで移動`, "system");
       this.emitUpdate();
     }
 
@@ -1210,7 +1210,7 @@
 
       if (!this.canStep(st.player.x, st.player.y, dx, dy)) {
         if (dx !== 0 && dy !== 0 && st.tiles[ny] && st.tiles[ny][nx] !== TILE.WALL) {
-          this.addLog("壁の角は斜めにすり抜けられません（角抜け不可ルール）", "xray");
+          this.addLog("壁の角は斜めにすり抜けられない（角抜け不可ルール）", "xray");
         }
         this.emitUpdate();
         return;
@@ -1245,7 +1245,7 @@
       if (st.stageDef.id === "turn") {
         const near = st.enemies.find((e) => Math.max(Math.abs(e.x - nx), Math.abs(e.y - ny)) === 2);
         if (near) {
-          this.addLog("【ヒント】敵まで距離2マス！ここで「足踏み（Space/Z）」すると先制攻撃できるぞ！", "xray");
+          this.addLog("【ヒント】敵まで距離2マス。ここで「足踏み（Space/Z）」すると先制攻撃できる", "xray");
         }
       }
 
@@ -1501,7 +1501,7 @@
     handleReachStairs() {
       const st = this.state;
       if (st.stageDef.id === "identify" && st.identifiedCount < 2) {
-        this.addLog("まだ識別が足りません！未識別アイテムを2種類以上使ってから階段を降りよう。", "system");
+        this.addLog("識別が足りない。未識別アイテムを2種類以上使ってから階段を降りる", "system");
         this.recomputeFov();
         this.emitUpdate();
         return;
@@ -1509,14 +1509,14 @@
 
       if (st.floor < st.maxFloors) {
         st.floor += 1;
-        this.addLog(`B${st.floor}F へ降りた！ 新しい迷宮がBSP生成されました。`, "system");
+        this.addLog(`B${st.floor}F へ降りた！ 新しい迷宮をBSP生成`, "system");
         this.setupFloor(null);
         this.emitUpdate();
         return;
       }
 
       st.status = "cleared";
-      st.statusMessage = `「${st.stageDef.title}」を ${st.turn + 1} ターンでクリアしました！`;
+      st.statusMessage = `「${st.stageDef.title}」を ${st.turn + 1} ターンでクリア`;
       this.saveCleared(st.stageDef.id);
       this.addLog(`🎉 クリア！ ${st.statusMessage}`, "good");
       this.recomputeFov();
@@ -1557,8 +1557,8 @@
             if (st.player.hp <= 0) {
               st.player.hp = 0;
               st.status = "dead";
-              st.statusMessage = `${e.name} に倒れてしまった… ローグライクは「倒れた原因」から学んで強くなるゲームです！`;
-              this.addLog("力尽きてしまった… リセットして再挑戦しよう！", "damage");
+              st.statusMessage = `${e.name} に倒れてしまった… ローグライクは「倒れた原因」から学んで強くなるゲーム`;
+              this.addLog("力尽きてしまった… リセットで再挑戦", "damage");
               break;
             }
           } else if (step.action === "move") {
@@ -1591,7 +1591,7 @@
           if (st.player.hp <= 0) {
             st.player.hp = 0;
             st.status = "dead";
-            st.statusMessage = "空腹で力尽きてしまった！ おにぎり確保と最短ルート選択が重要です。";
+            st.statusMessage = "空腹で力尽きてしまった！ おにぎり確保と最短ルート選択が重要";
           }
         }
       }

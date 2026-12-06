@@ -6,12 +6,12 @@
   <title>不思議のダンジョン 仕組みラボ（Mystery Dungeon Lab）— 遊びながら学ぶローグライクの法則</title>
   <meta
     name="description"
-    content="不思議のダンジョン（ローグライクRPG）の仕組みを実際に遊びながら学べる体験型学習Webサイト。同時ターン制・8方向移動・角抜け・部屋と通路の視界・BSPダンジョン自動生成・未識別アイテム・モンスターAI・ダメージ計算式・検定クイズを完全網羅。"
+    content="不思議のダンジョン（ローグライクRPG）の仕組みを遊びながら学ぶ体験型サイト。同時ターン制・8方向移動・角抜け・部屋と通路の視界・BSPダンジョン自動生成・未識別アイテム・モンスターAI・ダメージ計算式・検定クイズ"
   />
   <meta property="og:title" content="不思議のダンジョン 仕組みラボ（Mystery Dungeon Lab）" />
   <meta
     property="og:description"
-    content="1ターン＝全員1行動。BSP自動生成、視界FOV、未識別テーブル、モンスターAIをX線透視しながら遊び尽くすローグライク学習ラボ。"
+    content="1ターン＝全員1行動。BSP自動生成、視界FOV、未識別テーブル、モンスターAIをX線透視しながら遊ぶローグライク学習ラボ"
   />
   <meta property="og:type" content="website" />
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
@@ -74,11 +74,11 @@
         <div>
           <p class="hero-kicker">INTERACTIVE ROGUELIKE MECHANICS STUDIO</p>
           <h1 class="hero-title" id="hero-heading">
-            不思議のダンジョンの仕組みを、<br />遊びながら分解して学ぼう。
+            不思議のダンジョンの仕組みを、<br />遊びながら分解して学ぶ
           </h1>
           <p class="hero-lead">
-            「1歩動くと敵も1歩動く」「入るたびに迷宮が変わる」「名前がわからない草を飲むスリル」——。
-            1000回遊べるRPGを支える精巧なルールとアルゴリズムを、実際にプレイし、X線透視で裏側を覗き見ながら体感できるインタラクティブ学習ラボです。
+            「1歩動くと敵も1歩動く」「入るたびに迷宮が変わる」「名前がわからない草を飲む」——
+            1000回遊べるRPGのルールとアルゴリズムを、プレイしながらX線透視で裏側まで見る学習ラボ
           </p>
           <div class="hero-actions">
             <a class="btn btn-primary" id="hero-start-dojo" href="#dojo">体感ダンジョンで遊ぶ ↓</a>
@@ -99,23 +99,23 @@
           <ol class="codex-pillars">
             <li>
               <span class="codex-num">01</span>
-              <div><strong>完全同期ターン制 ＆ 8方向グリッド</strong> — 将棋のような思考時間と「足踏み先制」「角抜け不可」の駆け引き。</div>
+              <div><strong>完全同期ターン制 ＆ 8方向グリッド</strong> — 将棋のような思考時間と「足踏み先制」「角抜け不可」の駆け引き</div>
             </li>
             <li>
               <span class="codex-num">02</span>
-              <div><strong>BSP区域分割による自動生成</strong> — 乱数シードから毎回ちがう部屋・通路・連結迷宮を一瞬で構築。</div>
+              <div><strong>BSP区域分割による自動生成</strong> — 乱数シードから毎回違う部屋・通路・連結迷宮を構築</div>
             </li>
             <li>
               <span class="codex-num">03</span>
-              <div><strong>部屋全体 / 通路1マス視界（FOV）</strong> — 部屋を開けた瞬間の発見と、暗い通路の緊張感を両立。</div>
+              <div><strong>部屋全体 / 通路1マス視界（FOV）</strong> — 部屋を開けた瞬間の発見と、暗い通路の緊張感を両立</div>
             </li>
             <li>
               <span class="codex-num">04</span>
-              <div><strong>未識別テーブル ＆ リソース管理</strong> — 仮名シャッフル・満腹度・HP自然回復・突風タイマーのジレンマ。</div>
+              <div><strong>未識別テーブル ＆ リソース管理</strong> — 仮名シャッフル・満腹度・HP自然回復・突風タイマーのジレンマ</div>
             </li>
             <li>
               <span class="codex-num">05</span>
-              <div><strong>モンスターAI ＆ 指数減衰ダメージ</strong> — 部屋追尾・倍速行動・盾+1の価値を保つ数理設計。</div>
+              <div><strong>モンスターAI ＆ 指数減衰ダメージ</strong> — 部屋追尾・倍速行動・盾+1の価値を保つ数理設計</div>
             </li>
           </ol>
         </aside>
@@ -131,7 +131,7 @@
           <p class="section-kicker">01 · PLAYABLE MECHANICS DOJO</p>
           <h2 class="section-title" id="dojo-heading">しくみ体感ダンジョン（6つの実践ステージ＋X線透視）</h2>
           <p class="section-desc">
-            まずは触ってみよう！キーボード（矢印キー / WASD / QEZC斜め / Spaceで足踏み / Fで素振り）または盤面のタイル直接クリック・右の8方向パッドで操作できます。X線スイッチをONにすると、敵AIの次手や部屋ID・角判定がリアルタイムで透けて見えます。
+            操作はキーボード（矢印キー / WASD / QEZC斜め / Spaceで足踏み / Fで素振り）、盤面のタイルのクリック、右の8方向パッド。X線スイッチをONにすると、敵AIの次手や部屋ID・角判定が見える
           </p>
         </header>
 
@@ -233,7 +233,7 @@
                   <button type="button" class="btn btn-brass btn-sm" id="btn-swing-attack">正面へ攻撃 / 素振り (F)</button>
                   <button type="button" class="btn btn-secondary btn-sm" id="btn-wait-side">1ターン待機（先制調整）</button>
                   <div class="action-hint">
-                    敵の方向へ移動すると自動攻撃。正面素振りは隠れた罠チェックにも使えます。
+                    敵の方向へ移動すると自動攻撃。正面素振りは隠れた罠のチェックにも使える
                   </div>
                 </div>
               </div>
@@ -289,8 +289,8 @@
           <p class="section-kicker">02 · PROCEDURAL DUNGEON GENERATOR (BSP)</p>
           <h2 class="section-title" id="bsp-heading">入るたびに変わる迷宮：区域分割法（BSP）ライブ生成ラボ</h2>
           <p class="section-desc">
-            不思議のダンジョンはどうやって「部屋が重ならず・必ず階段まで繋がった迷宮」を毎回自動生成しているのか？
-            シード値や分割数をいじりながら、5つの生成工程をコマ送り・アニメーションで覗いてみましょう。
+            「部屋が重ならず、必ず階段まで繋がった迷宮」を毎回自動生成する仕組み。
+            シード値や分割数を変えながら、5つの生成工程をコマ送り・アニメーションで見る
           </p>
         </header>
 
@@ -382,7 +382,7 @@
           <p class="section-kicker">03 · AI, COMBAT MATH &amp; TURN PIPELINE LAB</p>
           <h2 class="section-title" id="tactics-heading">戦術＆アルゴリズム実験室（敵AI・ダメージ計算・1ターン処理順序）</h2>
           <p class="section-desc">
-            「なぜ盾+3だけで生存率が激変するのか？」「倍速モンスターや混乱状態は内部でどう動いているのか？」——3つの専用シミュレーターで数値を動かしながら検証できます。
+            盾+3で生存率が大きく変わる理由や、倍速モンスター・混乱状態の内部処理を、3つのシミュレーターで数値を動かして検証する
           </p>
         </header>
 
@@ -407,7 +407,7 @@
             <div>
               <h3 style="margin:0 0 6px; font-family:var(--font-serif); font-size:1.25rem;">9×9 敵AI ＆ 行動速度シミュレーター</h3>
               <p style="margin:0 0 12px; font-size:0.9rem; color:var(--ink-secondary);">
-                モンスターの状態を切り替えて「1ターン進める」を押すと、通常追尾・倍速（1ターン2行動）・混乱（ランダム8方向）・かなしばり（完全停止）のアルゴリズム差を一目で比較できます。盤面のマスをクリックするとプレイヤー位置も動かせます！
+                状態を切り替えて「1ターン進める」を押すと、通常追尾・倍速（1ターン2行動）・混乱（ランダム8方向）・かなしばり（完全停止）の動きの差を比較できる。盤面のマスをクリックするとプレイヤー位置を動かせる
               </p>
 
               <div class="pill-group" id="ai-mode-pills" role="group" aria-label="モンスターAI状態選択">
@@ -510,7 +510,7 @@
           <p class="section-kicker">04 · ROGUELIKE MECHANICS CODEX</p>
           <h2 class="section-title" id="encyclopedia-heading">不思議のダンジョン 仕組み・用語大図鑑（全18項目）</h2>
           <p class="section-desc">
-            基本ルール・自動生成＆AIアルゴリズム・実戦定石・アイテム経済の4分野から18の重要メカニズムを解説。カードをクリックすると擬似コードと実戦のコツが開きます。
+            基本ルール・自動生成＆AIアルゴリズム・実戦定石・アイテム経済の4分野、18項目を解説。カードをクリックすると擬似コードと実戦のコツを表示
           </p>
         </header>
 
@@ -544,7 +544,7 @@
           <p class="section-kicker">05 · MECHANICS MASTERY QUIZ</p>
           <h2 class="section-title" id="quiz-heading">不思議のダンジョン 仕組み検定クイズ</h2>
           <p class="section-desc">
-            体感ダンジョンや実験室で学んだ知識を試そう！モードを選んで10問（または分野別5問）に挑戦し、「不思議のダンジョン博士」の称号を目指してください。
+            モードを選んで10問（分野別は5問）に答える。正答率9割以上で「不思議のダンジョン博士」の称号
           </p>
         </header>
 
@@ -638,7 +638,7 @@
       <div class="footer-bottom">
         <div>
           <strong>不思議のダンジョン 仕組みラボ（Mystery Dungeon Lab）</strong> — ローグライクRPGのルールとアルゴリズムを遊びながら学ぶWebサイト<br />
-          <span>※ 本サイトはローグライクゲームの一般的なアルゴリズム・ゲームデザインを解説する教育用オリジナル教材です。</span>
+          <span>※ ローグライクゲームの一般的なアルゴリズム・ゲームデザインを解説するオリジナル教材</span>
         </div>
         <div class="footer-links">
           <a href="#dojo">体感ダンジョン</a>
